@@ -23,7 +23,7 @@ function mode(edit){$('done').hidden=!edit;$('format').hidden=!edit;$('bottom').
 note.onfocus=()=>mode(true);note.onblur=()=>mode(false);
 $('done').onclick=()=>{save();note.blur()};
 $('back').onclick=()=>note.blur();
-$('undo').onclick=()=>{if(!history.length)return;const text=note.value;note.value=history.pop();last=0;save();send(text)};
+$('undo').onclick=()=>{const text=note.value;if(!text.trim())return;set('');send(text)};
 $('new').onclick=()=>{if(!note.value||confirm('Clear this note?')){set('');note.focus()}};
 const checklist=()=>{const s=note.selectionStart,v=note.value,i=v.lastIndexOf('\n',s-1)+1;set(v.slice(0,i)+'○ '+v.slice(i));note.focus();note.setSelectionRange(s+2,s+2)};
 $('check').onclick=$('check2').onclick=checklist;
