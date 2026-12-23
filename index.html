@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><title>Notes</title>
+<style>
+:root{--bg:#fff;--fg:#111;--glass:rgba(242,242,242,.82);--rim:#fff;--mut:#a8a8a8}
+[data-theme=dark]{--bg:#000;--fg:#f2f2f2;--glass:rgba(34,34,36,.82);--rim:#3a3a3c;--mut:#636366}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.4 -apple-system,system-ui,sans-serif;overflow:hidden}
+textarea{position:fixed;inset:calc(env(safe-area-inset-top) + 68px) 0 0;width:100%;border:0;outline:0;resize:none;background:none;color:inherit;font:inherit;padding:8px 26px 120px;caret-color:#d9ae3c}
+.bar{position:fixed;left:16px;right:16px;display:flex;gap:12px;align-items:center}
+#top{top:calc(env(safe-area-inset-top) + 10px)}
+#bottom,#format{bottom:calc(env(safe-area-inset-bottom) + 14px);justify-content:space-between;left:28px;right:28px}
+#format{left:12px;right:12px}
+.g{display:flex;border-radius:30px;background:var(--glass);border:1px solid var(--rim);box-shadow:0 6px 32px #0001;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+button{border:0;background:none;color:var(--fg);min-width:44px;height:44px;padding:0;display:grid;place-items:center;font:20px -apple-system,system-ui}
+button:disabled{color:var(--mut)}button:active{opacity:.4}
+svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.g>button{width:54px}#format.g{justify-content:space-around}
+#done{background:#d9ae3c;border-radius:50%;color:#fff;width:44px;transition:.2s}
+.sp{flex:1}[hidden]{display:none!important}
+dialog{width:calc(100% - 24px);max-height:85dvh;border:0;border-radius:28px;padding:20px;background:var(--bg);color:var(--fg);box-shadow:0 0 60px #0006}
+dialog label{display:flex;justify-content:space-between;margin:12px 0}dialog input,select{font:16px system-ui;max-width:60%}
+dialog .act{width:100%;color:#b8860b}small{opacity:.65;display:block}
+</style></head><body>
+<div class="bar" id="top"><button class="g" aria-label="Back" id="back"></button><span class="sp"></span>
+<button class="g" aria-label="Undo" id="undo"></button><div class="g"><button aria-label="Share" id="share"></button><button aria-label="More" id="more"></button></div>
+<button aria-label="Done" id="done" hidden></button></div>
+<textarea id="note" aria-label="Note"></textarea>
+<div class="bar" id="bottom"><div class="g"><button id="check" aria-label="Checklist"></button><button class="na" aria-label="Attachment" data-i="clip"></button><button class="na" aria-label="Markup" data-i="pen"></button></div><button class="g" id="new" aria-label="New note"></button></div>
+<div class="bar g" id="format" hidden><button class="na">Aa</button><button id="check2" aria-label="Checklist"></button><button class="na" aria-label="Table" data-i="table"></button><button class="na" aria-label="Attachment" data-i="clip"></button><button class="na" aria-label="Markup" data-i="pen"></button></div>
+<dialog id="settings">
+<b>Appearance</b><label>Theme<select id="theme"><option value="system">System Default</option><option value="light">Light Mode</option><option value="dark">Dark Mode</option></select></label>
+<b>Notifications</b><label>Enable Notifications<input type="checkbox" id="enable"></label>
+<small id="status"></small><label>Pairing code<input id="code" autocapitalize="off" autocorrect="off"></label>
+<small>To alert another iPhone, enter the same code on both, then enable notifications on the one that should receive.</small>
+<button class="act" id="test">Test Notification</button>
+<small>iPhone (iOS 16.4+): open in Safari, Share, Add to Home Screen, open from the icon, then enable here. Apple Watch mirrors alerts when the iPhone is locked and the Watch is worn and unlocked.</small>
+<form method="dialog"><button class="act">Close</button></form></dialog>
+<script src="config.js"></script><script src="app.js"></script></body></html>
