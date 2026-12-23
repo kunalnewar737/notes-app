@@ -23,7 +23,7 @@ function mode(edit){$('done').hidden=!edit;$('format').hidden=!edit;$('bottom').
 note.onfocus=()=>mode(true);note.onblur=()=>mode(false);
 $('done').onclick=()=>{save();note.blur()};
 $('back').onclick=()=>note.blur();
-$('undo').onclick=()=>{if(!history.length)return;note.value=history.pop();last=0;save();send()};
+$('undo').onclick=()=>{if(!history.length)return;const text=note.value;note.value=history.pop();last=0;save();send(text)};
 $('new').onclick=()=>{if(!note.value||confirm('Clear this note?')){set('');note.focus()}};
 const checklist=()=>{const s=note.selectionStart,v=note.value,i=v.lastIndexOf('\n',s-1)+1;set(v.slice(0,i)+'○ '+v.slice(i));note.focus();note.setSelectionRange(s+2,s+2)};
 $('check').onclick=$('check2').onclick=checklist;
@@ -46,7 +46,7 @@ $('code').value=store.code||=crypto.randomUUID();
 $('code').onchange=async e=>{const s=await sub();if(s){await api({action:'unsubscribe',endpoint:s.endpoint}).catch(()=>{});await s.unsubscribe()}store.code=e.target.value.trim();status()};
 async function api(body){const r=await fetch(CONFIG.functionUrl,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({code:store.code,...body})});
   const j=await r.json();if(!r.ok)throw Error(j.error||r.status);return j}
-async function send(){try{const r=await api({action:'notify'});
+async function send(text){try{const r=await api({action:'notify',text});
   if(!r.sent)toast(r.total?'Notification failed':'No device registered')}catch{toast('Notification not sent')}}
 const supported='serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
 if(supported)navigator.serviceWorker.register('sw.js');
