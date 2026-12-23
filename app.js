@@ -64,3 +64,7 @@ $('enable').onchange=async e=>{try{
 $('more').onclick=()=>{note.blur();$('settings').showModal();status()};
 $('test').onclick=async()=>{try{const r=await api({action:'notify'});status(`Push service accepted ${r.sent} of ${r.total}. Check the receiving device.`)}catch(x){status('Failed: '+x.message)}};
 ui();
+const fix=()=>{scrollTo(0,0);place();note.style.transform=`translateY(${vv.offsetTop}px)`};
+vv.onresize=vv.onscroll=fix;
+note.addEventListener('focus',()=>setTimeout(fix,300));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)note.blur();else setTimeout(fix,300)});
